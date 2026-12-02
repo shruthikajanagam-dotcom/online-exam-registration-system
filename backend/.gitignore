@@ -1,15 +1,8 @@
-# Database configuration
-backend/src/main/resources/application.properties
+# Database credentials
+application.properties
 
-# Maven build files
-backend/target/
+# Build files
+target/
 
-# Java compiled files
-*.class
-
-# VS Code settings
-.vscode/
-
-# Operating system files
-.DS_Store
-Thumbs.db
+# Environment variables
+.env
