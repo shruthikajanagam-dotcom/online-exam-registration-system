@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Registration</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <header class="header">
+
+        <div class="logo">
+            Online Exam Registration System
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="exams.html">
+                Exams
+            </a>
+
+            <a href="my-exams.html">
+                My Exams
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="login.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         EXAM REGISTRATION
+    =========================================== -->
+
+    <main class="form-page">
+
+        <div class="form-container">
+
+            <h2>
+                Exam Registration
+            </h2>
+
+
+            <p>
+                Register for your examination
+            </p>
+
+
+            <form
+                id="examRegistrationForm">
+
+
+                <!-- ==================================
+                     STUDENT NAME
+                =================================== -->
+
+                <label for="studentName">
+                    Student Name
+                </label>
+
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Student Name"
+                    readonly
+                    required
+                >
+
+
+
+                <!-- ==================================
+                     STUDENT ID
+                =================================== -->
+
+                <label for="studentId">
+                    Student ID
+                </label>
+
+
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Student ID"
+                    readonly
+                    required
+                >
+
+
+
+                <!-- ==================================
+                     EXAM
+                =================================== -->
+
+                <label for="exam">
+                    Select Examination
+                </label>
+
+
+                <select
+                    id="exam"
+                    required>
+
+                    <option value="">
+                        Loading examination...
+                    </option>
+
+                </select>
+
+
+
+                <!-- ==================================
+                     SEMESTER
+                =================================== -->
+
+                <label for="semester">
+                    Semester
+                </label>
+
+
+                <select
+                    id="semester"
+                    required>
+
+
+                    <option value="">
+                        Select Semester
+                    </option>
+
+
+                    <option value="1st Semester">
+                        1st Semester
+                    </option>
+
+
+                    <option value="2nd Semester">
+                        2nd Semester
+                    </option>
+
+
+                    <option value="3rd Semester">
+                        3rd Semester
+                    </option>
+
+
+                    <option value="4th Semester">
+                        4th Semester
+                    </option>
+
+
+                    <option value="5th Semester">
+                        5th Semester
+                    </option>
+
+
+                    <option value="6th Semester">
+                        6th Semester
+                    </option>
+
+
+                    <option value="7th Semester">
+                        7th Semester
+                    </option>
+
+
+                    <option value="8th Semester">
+                        8th Semester
+                    </option>
+
+                </select>
+
+
+
+                <!-- ==================================
+                     REGISTER BUTTON
+                =================================== -->
+
+                <button
+                    type="submit"
+                    class="form-button">
+
+                    Register for Exam
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 Online Exam Registration System
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>

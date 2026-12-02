@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admit Card</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <header class="header">
+
+        <div class="logo">
+            Online Exam Registration System
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="exams.html">
+                Exams
+            </a>
+
+            <a href="my-exams.html">
+                My Exams
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="login.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         ADMIT CARD
+    =========================================== -->
+
+    <main class="admit-page">
+
+        <div class="admit-card">
+
+
+            <h1>
+                ONLINE EXAM REGISTRATION SYSTEM
+            </h1>
+
+
+            <h2>
+                EXAMINATION ADMIT CARD
+            </h2>
+
+
+            <div class="admit-line"></div>
+
+
+
+            <!-- ==================================
+                 STUDENT DETAILS
+            =================================== -->
+
+            <div class="student-details">
+
+                <p>
+
+                    <strong>
+                        Student Name:
+                    </strong>
+
+                    <span id="studentName">
+                        Loading...
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Student ID:
+                    </strong>
+
+                    <span id="studentId">
+                        Loading...
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Email:
+                    </strong>
+
+                    <span id="studentEmail">
+                        Loading...
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Course:
+                    </strong>
+
+                    <span id="studentCourse">
+                        Loading...
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Semester:
+                    </strong>
+
+                    <span id="semester">
+                        Loading...
+                    </span>
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 EXAMINATION DETAILS
+            =================================== -->
+
+            <h3>
+                Examination Details
+            </h3>
+
+
+            <table class="admit-table">
+
+
+                <tr>
+
+                    <th>
+                        Examination
+                    </th>
+
+                    <td id="examName">
+                        Loading...
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <td id="subject">
+                        Loading...
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>
+                        Exam Date
+                    </th>
+
+                    <td id="examDate">
+                        Loading...
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>
+                        Exam Time
+                    </th>
+
+                    <td id="examTime">
+                        Loading...
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>
+                        Duration
+                    </th>
+
+                    <td id="duration">
+                        Loading...
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>
+                        Venue
+                    </th>
+
+                    <td id="venue">
+                        Loading...
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>
+                        Exam Status
+                    </th>
+
+                    <td>
+                        <span class="status">
+                            Registered
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>
+                        Registration Date
+                    </th>
+
+                    <td id="registrationDate">
+                        Loading...
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+
+
+            <!-- ==================================
+                 INSTRUCTIONS
+            =================================== -->
+
+            <div class="instructions">
+
+                <h3>
+                    Instructions
+                </h3>
+
+
+                <ol>
+
+                    <li>
+                        Carry this admit card to the examination.
+                    </li>
+
+
+                    <li>
+                        Reach the examination center at least
+                        30 minutes before the exam.
+                    </li>
+
+
+                    <li>
+                        Carry a valid student ID card.
+                    </li>
+
+
+                    <li>
+                        Electronic devices are not allowed
+                        inside the examination hall.
+                    </li>
+
+                </ol>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 PRINT BUTTON
+            =================================== -->
+
+            <button
+                class="print-button"
+                onclick="window.print()">
+
+                Print Admit Card
+
+            </button>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 Online Exam Registration System
+        </p>
+
+    </footer>
+
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

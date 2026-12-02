@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Registrations</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="logo">
+            Online Exam Registration System
+        </div>
+
+        <nav class="navbar">
+
+            <a href="admin-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="admin-students.html">
+                Students
+            </a>
+
+            <a href="admin-exams.html">
+                Exams
+            </a>
+
+            <a href="admin-registrations.html">
+                Registrations
+            </a>
+
+            <a href="#"
+               onclick="adminLogout()">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main -->
+
+    <main class="form-page">
+
+        <div class="form-container"
+             style="max-width:1100px;">
+
+            <h2>Exam Registrations</h2>
+
+            <p>
+                View all student exam registrations
+            </p>
+
+
+            <div style="overflow-x:auto;">
+
+                <table
+                    style="width:100%;
+                           border-collapse:collapse;
+                           margin-top:20px;">
+
+                    <thead>
+
+                        <tr>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Registration ID
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Student ID
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Student Name
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Email
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Exam ID
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Exam Name
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Subject
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Registration Date
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="registrationTableBody">
+
+                        <tr>
+
+                            <td colspan="8"
+                                style="text-align:center;
+                                       padding:20px;">
+
+                                Loading registrations...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <br>
+
+
+            <a href="admin-dashboard.html"
+               class="btn">
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 Online Exam Registration System
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        // ==========================================
+        // PROTECT ADMIN REGISTRATIONS PAGE
+        // ==========================================
+
+        if (
+            localStorage.getItem("adminLoggedIn")
+            !== "true"
+        ) {
+
+            alert(
+                "Please login as admin first."
+            );
+
+            window.location.href =
+                "admin-login.html";
+        }
+
+
+        // ==========================================
+        // LOAD REGISTRATIONS
+        // ==========================================
+
+        async function loadRegistrations() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/api/registrations"
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to load registrations"
+                    );
+
+                }
+
+
+                const registrations =
+                    await response.json();
+
+
+                const tableBody =
+                    document.getElementById(
+                        "registrationTableBody"
+                    );
+
+
+                tableBody.innerHTML = "";
+
+
+                if (registrations.length === 0) {
+
+                    tableBody.innerHTML = `
+
+                        <tr>
+
+                            <td colspan="8"
+                                style="text-align:center;
+                                       padding:20px;">
+
+                                No exam registrations found.
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                    return;
+
+                }
+
+
+                registrations.forEach(
+                    registration => {
+
+                        const row =
+                            document.createElement(
+                                "tr"
+                            );
+
+
+                        row.innerHTML = `
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.id}
+
+                            </td>
+
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.studentId}
+
+                            </td>
+
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.studentName}
+
+                            </td>
+
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.studentEmail}
+
+                            </td>
+
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.examId}
+
+                            </td>
+
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.examName}
+
+                            </td>
+
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.subject}
+
+                            </td>
+
+
+                            <td style="padding:12px;
+                                       border:1px solid #ddd;">
+
+                                ${registration.registrationDate}
+
+                            </td>
+
+                        `;
+
+
+                        tableBody.appendChild(row);
+
+                    }
+                );
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById(
+                    "registrationTableBody"
+                ).innerHTML = `
+
+                    <tr>
+
+                        <td colspan="8"
+                            style="text-align:center;
+                                   padding:20px;
+                                   color:red;">
+
+                            Unable to load registrations.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // ADMIN LOGOUT
+        // ==========================================
+
+        function adminLogout() {
+
+            localStorage.removeItem(
+                "adminLoggedIn"
+            );
+
+
+            alert(
+                "Admin logged out successfully."
+            );
+
+
+            window.location.href =
+                "admin-login.html";
+
+        }
+
+
+        // ==========================================
+        // LOAD DATA
+        // ==========================================
+
+        loadRegistrations();
+
+    </script>
+
+</body>
+
+</html>

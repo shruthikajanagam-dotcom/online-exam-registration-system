@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Students</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            Online Exam Registration System
+        </div>
+
+        <nav class="navbar">
+
+            <a href="admin-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="admin-students.html">
+                Students
+            </a>
+
+            <a href="admin-exams.html">
+                Exams
+            </a>
+
+            <a href="admin-registrations.html">
+                Registrations
+            </a>
+
+            <a href="#"
+               onclick="adminLogout()">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="form-page">
+
+        <div class="form-container"
+             style="max-width: 1000px;">
+
+            <h2>Registered Students</h2>
+
+            <p>
+                View all registered students
+            </p>
+
+
+            <div style="overflow-x:auto;">
+
+                <table
+                    style="width:100%;
+                           border-collapse:collapse;
+                           margin-top:20px;">
+
+                    <thead>
+
+                        <tr>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                ID
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Name
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Email
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Phone
+                            </th>
+
+                            <th style="padding:12px;
+                                       border:1px solid #ddd;">
+                                Course
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="studentsTableBody">
+
+                        <tr>
+
+                            <td colspan="5"
+                                style="text-align:center;
+                                       padding:20px;">
+
+                                Loading students...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <br>
+
+
+            <a href="admin-dashboard.html"
+               class="btn">
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 Online Exam Registration System
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        // Protect Admin Students Page
+
+        if (
+            localStorage.getItem("adminLoggedIn")
+            !== "true"
+        ) {
+
+            alert(
+                "Please login as admin first."
+            );
+
+            window.location.href =
+                "admin-login.html";
+        }
+
+
+        // Load Students
+
+        async function loadStudents() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/api/students"
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to load students"
+                    );
+
+                }
+
+
+                const students =
+                    await response.json();
+
+
+                const tableBody =
+                    document.getElementById(
+                        "studentsTableBody"
+                    );
+
+
+                tableBody.innerHTML = "";
+
+
+                if (students.length === 0) {
+
+                    tableBody.innerHTML = `
+
+                        <tr>
+
+                            <td colspan="5"
+                                style="text-align:center;
+                                       padding:20px;">
+
+                                No students registered.
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                    return;
+
+                }
+
+
+                students.forEach(student => {
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    row.innerHTML = `
+
+                        <td style="padding:12px;
+                                   border:1px solid #ddd;">
+
+                            ${student.id}
+
+                        </td>
+
+
+                        <td style="padding:12px;
+                                   border:1px solid #ddd;">
+
+                            ${student.name}
+
+                        </td>
+
+
+                        <td style="padding:12px;
+                                   border:1px solid #ddd;">
+
+                            ${student.email}
+
+                        </td>
+
+
+                        <td style="padding:12px;
+                                   border:1px solid #ddd;">
+
+                            ${student.phone}
+
+                        </td>
+
+
+                        <td style="padding:12px;
+                                   border:1px solid #ddd;">
+
+                            ${student.course}
+
+                        </td>
+
+                    `;
+
+
+                    tableBody.appendChild(row);
+
+                });
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById(
+                    "studentsTableBody"
+                ).innerHTML = `
+
+                    <tr>
+
+                        <td colspan="5"
+                            style="text-align:center;
+                                   padding:20px;
+                                   color:red;">
+
+                            Unable to load students.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+        // Admin Logout
+
+        function adminLogout() {
+
+            localStorage.removeItem(
+                "adminLoggedIn"
+            );
+
+
+            alert(
+                "Admin logged out successfully."
+            );
+
+
+            window.location.href =
+                "admin-login.html";
+
+        }
+
+
+        // Start
+
+        loadStudents();
+
+    </script>
+
+</body>
+
+</html>

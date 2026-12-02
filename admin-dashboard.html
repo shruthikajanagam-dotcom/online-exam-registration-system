@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            Online Exam Registration System
+        </div>
+
+        <nav class="navbar">
+
+            <a href="admin-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="login.html">
+                Student Login
+            </a>
+
+            <a href="#" onclick="adminLogout()">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="form-page">
+
+        <div class="form-container">
+
+            <h2>Admin Dashboard</h2>
+
+            <p>Welcome, Administrator!</p>
+
+
+            <div class="admin-menu">
+
+                <a href="admin-students.html"
+                   class="form-button"
+                   style="display:block;
+                          text-align:center;
+                          text-decoration:none;
+                          margin-bottom:15px;">
+
+                    👨‍🎓 Manage Students
+
+                </a>
+
+
+                <a href="admin-exams.html"
+                   class="form-button"
+                   style="display:block;
+                          text-align:center;
+                          text-decoration:none;
+                          margin-bottom:15px;">
+
+                    📝 Manage Exams
+
+                </a>
+
+
+                <a href="admin-registrations.html"
+                   class="form-button"
+                   style="display:block;
+                          text-align:center;
+                          text-decoration:none;
+                          margin-bottom:15px;">
+
+                    📋 Exam Registrations
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 Online Exam Registration System
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        // Protect Admin Dashboard
+
+        if (localStorage.getItem("adminLoggedIn") !== "true") {
+
+            alert(
+                "Please login as admin first."
+            );
+
+            window.location.href =
+                "admin-login.html";
+        }
+
+
+        // Admin Logout
+
+        function adminLogout() {
+
+            localStorage.removeItem(
+                "adminLoggedIn"
+            );
+
+            alert(
+                "Admin logged out successfully."
+            );
+
+            window.location.href =
+                "admin-login.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

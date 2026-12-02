@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            Online Exam Registration System
+        </div>
+
+        <nav class="navbar">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="login.html">
+                Student Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="form-page">
+
+        <div class="form-container">
+
+            <h2>Admin Login</h2>
+
+            <p>Login to Admin Panel</p>
+
+
+            <form id="adminLoginForm">
+
+                <label for="adminUsername">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="adminUsername"
+                    placeholder="Enter admin username"
+                    required
+                >
+
+
+                <label for="adminPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter admin password"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="form-button">
+
+                    Login
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 Online Exam Registration System
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        document
+            .getElementById("adminLoginForm")
+            .addEventListener(
+                "submit",
+                async function(event) {
+
+                    event.preventDefault();
+
+
+                    const username =
+                        document.getElementById(
+                            "adminUsername"
+                        ).value;
+
+
+                    const password =
+                        document.getElementById(
+                            "adminPassword"
+                        ).value;
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                "http://localhost:8080/api/admin/login",
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body: JSON.stringify({
+                                        username: username,
+                                        password: password
+                                    })
+                                }
+                            );
+
+
+                        if (response.ok) {
+
+                            // Store admin login status
+                            localStorage.setItem(
+                                "adminLoggedIn",
+                                "true"
+                            );
+
+
+                            alert(
+                                "Admin login successful!"
+                            );
+
+
+                            window.location.href =
+                                "admin-dashboard.html";
+
+
+                        } else {
+
+                            const message =
+                                await response.text();
+
+
+                            alert(
+                                message ||
+                                "Invalid admin username or password"
+                            );
+
+                        }
+
+
+                    } catch (error) {
+
+                        alert(
+                            "Unable to connect to server."
+                        );
+
+                        console.error(error);
+
+                    }
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>
